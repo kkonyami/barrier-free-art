@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 기술 기반 예술 공간 배리어프리 혁신</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #fdfbf7; /* Warm neutral background */
+            color: #2d3748;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .active-tab {
+            border-bottom: 2px solid #ed8936; /* Orange-400 */
+            color: #c05621; /* Orange-700 */
+            font-weight: 700;
+        }
+        .tab {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tab:hover {
+            color: #c05621;
+        }
+        .scenario-card {
+            transition: transform 0.2s;
+        }
+        .scenario-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals & Earthy Accents (Background: #fdfbf7, Primary Text: #2d3748, Accents: #ed8936 (Orange), #48bb78 (Green), #4299e1 (Blue)) -->
+    <!-- Application Structure Plan:
+         1. Hero Section: Introduction to the concept shift (Assistance -> Sensory Translation).
+         2. The Matrix Dashboard: Interactive grid displaying the 3 barrier types and AI solutions. Clicking expands details.
+         3. Case Study Comparator: A comparative view of Domestic vs. International status using a chart to visualize 'Technological Innovation' vs 'Structural Connectivity'.
+         4. Sensory Translation Lab: An interactive simulation section. Users select a 'User Type' (Visual/Hearing/Mobility) and see specific AI scenarios (Scenarios from Section 3 & 4) with a flowchart-style visualization using HTML/CSS.
+         5. Future Roadmap: 3 Key Strategic Goals presented as actionable steps.
+         WHY: This structure moves from concept (Definition) to reality (Cases) to possibility (Scenarios) and finally to action (Strategy), mirroring a logical user journey of understanding.
+    -->
+    <!-- Visualization & Content Choices:
+         1. 'Barrier Matrix' -> Interactive Cards -> To clarify the problem-solution fit.
+         2. 'Global Comparison' -> Radar Chart (Chart.js) -> To qualitatively compare Korea vs Europe on attributes like 'Tech Level', 'Policy Integration', 'Physical Access'.
+         3. 'Scenario Simulation' -> Dynamic UI + Bar Chart (Chart.js) -> Showing the 'Signal Strength' of sensory translation (e.g., Audio Input -> Haptic Output intensity).
+         4. 'Roadmap' -> Flexbox Flow -> Clear linear progression for strategic goals.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+</head>
+<body class="bg-[#fdfbf7] min-h-screen flex flex-col items-center">
+
+    <!-- Navigation / Header -->
+    <header class="w-full bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-gray-800">🏛️ AI 배리어프리 아트 랩</h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+                <a href="#concept" class="hover:text-orange-600">개념의 진화</a>
+                <a href="#matrix" class="hover:text-orange-600">대응 매트릭스</a>
+                <a href="#cases" class="hover:text-orange-600">혁신 사례</a>
+                <a href="#simulation" class="hover:text-orange-600">미래 시나리오</a>
+                <a href="#strategy" class="hover:text-orange-600">전략</a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl">☰</button>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 flex flex-col space-y-3 shadow-lg">
+            <a href="#concept" class="text-gray-600">개념의 진화</a>
+            <a href="#matrix" class="text-gray-600">대응 매트릭스</a>
+            <a href="#cases" class="text-gray-600">혁신 사례</a>
+            <a href="#simulation" class="text-gray-600">미래 시나리오</a>
+            <a href="#strategy" class="text-gray-600">전략</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-6xl px-4 py-8 space-y-16">
+
+        <!-- Section 1: Introduction & Concept -->
+        <section id="concept" class="text-center space-y-6">
+            <div class="bg-orange-50 rounded-2xl p-8 md:p-12">
+                <span class="inline-block px-3 py-1 bg-orange-200 text-orange-800 rounded-full text-xs font-bold mb-4">REPORT SUMMARY</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">보조 도구를 넘어 '감각 전이'로</h2>
+                <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    AI 배리어프리 기술은 단순히 부족한 감각을 보완하는 것을 넘어, 
+                    <span class="font-bold text-orange-700">시각을 청각으로, 청각을 촉각으로 변환</span>하는 
+                    '감각 전이(Sensory Translation)' 기술로 진화하고 있습니다. 
+                    이는 장애인 스스로 예술을 향유하는 '주체성'을 회복하고, 
+                    모두를 위한 '유니버설 디자인'을 실현하는 핵심 열쇠입니다.
+                </p>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                        <div class="text-2xl mb-2">🦾</div>
+                        <h3 class="font-bold text-gray-800">주체성 회복</h3>
+                        <p class="text-sm text-gray-600">타인의 도움 없는 능동적 관람</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                        <div class="text-2xl mb-2">⚡</div>
+                        <h3 class="font-bold text-gray-800">실시간 맞춤형</h3>
+                        <p class="text-sm text-gray-600">상황에 따른 유동적 정보 제공</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                        <div class="text-2xl mb-2">🌍</div>
+                        <h3 class="font-bold text-gray-800">유니버설 디자인</h3>
+                        <p class="text-sm text-gray-600">모두를 위한 공공 디자인</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Barrier Response Matrix -->
+        <section id="matrix" class="space-y-6">
+            <div class="border-l-4 border-gray-800 pl-4">
+                <h2 class="text-2xl font-bold text-gray-900">AI 기술 기반 배리어프리 대응 매트릭스</h2>
+                <p class="text-gray-600 mt-1">예술 공간의 3가지 핵심 장벽과 이를 해결하는 AI 솔루션을 탐색해보세요. (카드를 클릭하여 상세 내용을 확인하세요)</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Physical Barrier -->
+                <div onclick="toggleCard('physical')" class="cursor-pointer bg-white rounded-xl card-shadow overflow-hidden hover:shadow-md transition-shadow duration-300">
+                    <div class="bg-blue-100 p-4 border-b border-blue-200 flex justify-between items-center">
+                        <h3 class="font-bold text-blue-900 text-lg">🚧 물리적 장벽</h3>
+                        <span class="text-blue-500 text-2xl">▾</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 font-medium mb-4">이동 및 시설 이용을 방해하는 공간적 제약</p>
+                        <div id="physical-content" class="hidden">
+                            <div class="bg-blue-50 p-3 rounded-lg mb-2">
+                                <strong class="block text-blue-800 text-sm mb-1">AI 솔루션:</strong>
+                                <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+                                    <li>자율주행 안내 로봇</li>
+                                    <li>착용형 센서</li>
+                                    <li>실시간 동선 최적화 AI</li>
+                                </ul>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">사례: 국립중앙박물관 '큐아이'</p>
+                        </div>
+                        <p id="physical-hint" class="text-center text-xs text-gray-400 mt-4">클릭하여 솔루션 보기</p>
+                    </div>
+                </div>
+
+                <!-- Informational Barrier -->
+                <div onclick="toggleCard('info')" class="cursor-pointer bg-white rounded-xl card-shadow overflow-hidden hover:shadow-md transition-shadow duration-300">
+                    <div class="bg-green-100 p-4 border-b border-green-200 flex justify-between items-center">
+                        <h3 class="font-bold text-green-900 text-lg">📵 정보적 장벽</h3>
+                        <span class="text-green-500 text-2xl">▾</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 font-medium mb-4">시각·청각 제약으로 인한 정보 접근 불능</p>
+                        <div id="info-content" class="hidden">
+                            <div class="bg-green-50 p-3 rounded-lg mb-2">
+                                <strong class="block text-green-800 text-sm mb-1">AI 솔루션:</strong>
+                                <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+                                    <li>CNN/RNN 기반 수어 번역(SLT)</li>
+                                    <li>생성형 AI 기반 감정적 Alt-text</li>
+                                    <li>AI 도슨트 및 스마트 자막</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p id="info-hint" class="text-center text-xs text-gray-400 mt-4">클릭하여 솔루션 보기</p>
+                    </div>
+                </div>
+
+                <!-- Consciousness Barrier -->
+                <div onclick="toggleCard('conscious')" class="cursor-pointer bg-white rounded-xl card-shadow overflow-hidden hover:shadow-md transition-shadow duration-300">
+                    <div class="bg-purple-100 p-4 border-b border-purple-200 flex justify-between items-center">
+                        <h3 class="font-bold text-purple-900 text-lg">🧠 의식적 장벽</h3>
+                        <span class="text-purple-500 text-2xl">▾</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-700 font-medium mb-4">장애에 대한 편견 및 창작 역량에 대한 불신</p>
+                        <div id="conscious-content" class="hidden">
+                            <div class="bg-purple-50 p-3 rounded-lg mb-2">
+                                <strong class="block text-purple-800 text-sm mb-1">AI 솔루션:</strong>
+                                <ul class="text-sm text-gray-700 list-disc list-inside space-y-1">
+                                    <li>장애가 창작의 통로가 되는 AI 도구</li>
+                                    <li>인터랙티브 인식 개선 콘텐츠</li>
+                                    <li>비언어적 맥락의 예술적 승화</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p id="conscious-hint" class="text-center text-xs text-gray-400 mt-4">클릭하여 솔루션 보기</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Comparative Analysis (Domestic vs Foreign) -->
+        <section id="cases" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white p-6 rounded-2xl card-shadow">
+            <div class="space-y-4">
+                <div class="border-l-4 border-orange-500 pl-4">
+                    <h2 class="text-2xl font-bold text-gray-900">국내외 혁신 사례 비교 분석</h2>
+                    <p class="text-gray-600 text-sm mt-2">한국의 기술 중심 접근과 유럽의 구조적 한계를 비교합니다.</p>
+                </div>
+                
+                <div class="space-y-4 mt-6">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                            <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded">국내 (Korea)</span>
+                            공공 기술 & 민간 벤처
+                        </h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            <strong>국립중앙박물관 '큐아이':</strong> 자율주행, 다국어 수어 해설, 참여형 영상.<br>
+                            <strong>소셜 벤처 (보들극장 등):</strong> 수어 안무, 진동 기술로 현장의 물리적 한계 극복.
+                        </p>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                            <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">유럽 (Europe 28개국)</span>
+                            '환상적인 섬'의 경고
+                        </h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            물리적 접근성은 우수하나 <strong>'파편화된 접근성(Fantastic Islands)'</strong> 문제 직면. 기술과 정책을 잇는 '브리지' 부족 및 리더십 부재가 한계로 지적됨.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center bg-gray-50 rounded-xl p-4">
+                <h3 class="text-sm font-semibold text-gray-500 mb-4">접근성 요소 비교 (정성적 분석)</h3>
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-gray-400 mt-2">유럽 연구(Leahy & Ferri) 및 국내 사례 기반 추정치</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Sensory Translation Lab (Simulation) -->
+        <section id="simulation" class="space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900">🔮 미래 시나리오: 감각 전이 랩</h2>
+                <p class="text-gray-600 mt-2">장애 유형별로 적용될 미래의 AI 기술 시나리오를 체험해보세요.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center border-b border-gray-200 mb-6">
+                <button onclick="switchTab('visual')" id="tab-visual" class="tab active-tab px-6 py-3 text-sm md:text-base font-medium">시각 경험 확장</button>
+                <button onclick="switchTab('hearing')" id="tab-hearing" class="tab px-6 py-3 text-sm md:text-base font-medium text-gray-500">청각 경험 확장</button>
+                <button onclick="switchTab('mobility')" id="tab-mobility" class="tab px-6 py-3 text-sm md:text-base font-medium text-gray-500">이동/공간 확장</button>
+            </div>
+
+            <!-- Dynamic Content Area -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Description Panel -->
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl card-shadow border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <h3 id="scenario-title" class="text-xl font-bold text-gray-800 mb-2">지능형 감정 큐레이션</h3>
+                        <p id="scenario-desc" class="text-gray-600 text-sm leading-relaxed mb-4">
+                            컴퓨터 비전이 작품의 구도와 색채는 물론, 그 안에 담긴 시대적 슬픔이나 환희를 생성형 AI로 분석하여 '감정적 대체 텍스트(Alt-text)'로 변환합니다.
+                        </p>
+                        <div class="bg-gray-100 p-3 rounded text-xs text-gray-700">
+                            <strong>적용 기술:</strong> <span id="scenario-tech">Computer Vision, Generative AI</span>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <button onclick="simulateProcess()" class="w-full bg-gray-800 text-white py-2 rounded-lg hover:bg-gray-700 transition">AI 처리 시뮬레이션 시작</button>
+                    </div>
+                </div>
+
+                <!-- Visualization Panel -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl card-shadow border border-gray-100 flex flex-col items-center justify-center">
+                    <h4 class="text-sm font-semibold text-gray-500 mb-4 w-full text-left">데이터 처리 프로세스 & 감각 강도</h4>
+                    <div class="chart-container">
+                        <canvas id="simulationChart"></canvas>
+                    </div>
+                    <div id="simulation-status" class="mt-4 text-sm font-medium text-orange-600 h-6">
+                        <!-- Dynamic Status Text -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Ideas Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+                <div class="bg-white p-4 rounded-lg border border-gray-200 scenario-card">
+                    <div class="text-orange-500 text-xl mb-2">✋</div>
+                    <h4 class="font-bold text-sm">촉각 기반 리듬 변환</h4>
+                    <p class="text-xs text-gray-500 mt-1">음향/동선을 질감으로 변환하여 웨어러블로 전달 (Haptic Mapping)</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 scenario-card">
+                    <div class="text-orange-500 text-xl mb-2">🛡️</div>
+                    <h4 class="font-bold text-sm">AI 감정 쉘터</h4>
+                    <p class="text-xs text-gray-500 mt-1">생체 신호 기반 스트레스 감지 및 차폐 (Emotional Shelter)</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 scenario-card">
+                    <div class="text-orange-500 text-xl mb-2">📜</div>
+                    <h4 class="font-bold text-sm">사물 인식 시적 해설</h4>
+                    <p class="text-xs text-gray-500 mt-1">단순 명칭 대신 문학적 표현으로 해설 (AI Object Poet)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Strategic Roadmap -->
+        <section id="strategy" class="bg-gray-900 text-white rounded-3xl p-8 md:p-12">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center">향후 5년, 공생의 생태계를 위한 3대 과제</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8 justify-between relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-700 -translate-y-1/2 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex-1 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-xl font-bold mb-4 shadow-lg border-4 border-gray-800">1</div>
+                    <h3 class="text-lg font-bold text-orange-400 mb-2">리더십 확보</h3>
+                    <p class="text-sm text-gray-300">장애인 당사자가 기술 설계 및 정책 수립의 초기 단계부터 의사결정권을 가짐.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex-1 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-xl font-bold mb-4 shadow-lg border-4 border-gray-800">2</div>
+                    <h3 class="text-lg font-bold text-blue-400 mb-2">표준 수립</h3>
+                    <p class="text-sm text-gray-300">개별 공간을 넘어 예술 공간 전체를 잇는 '통합 AI 접근성 데이터 표준' 구축.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex-1 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-xl font-bold mb-4 shadow-lg border-4 border-gray-800">3</div>
+                    <h3 class="text-lg font-bold text-green-400 mb-2">지능형 복지</h3>
+                    <p class="text-sm text-gray-300">예술 활동이 경제적 불이익이 되지 않도록 AI 기반 창작/고용 지원 시스템 도입.</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center text-gray-400 text-sm border-t border-gray-800 pt-6">
+                <p>"AI는 장벽을 허무는 도구이자, 인간의 감동이 차별 없이 흐르게 하는 따뜻한 동맥입니다."</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full bg-white border-t mt-12 py-8 text-center text-gray-500 text-sm">
+        <p>© 2024 AI Barrier-Free Initiative based on Source Report. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- State Management ---
+        const state = {
+            activeTab: 'visual',
+            isCardOpen: { physical: false, info: false, conscious: false }
+        };
+
+        // --- Data: Scenarios ---
+        const scenarioData = {
+            visual: {
+                title: "지능형 감정 큐레이션 & 3D 사운드",
+                desc: "컴퓨터 비전이 작품의 시각적 요소뿐만 아니라 '시대적 슬픔', '긴장감' 등 감정적 맥락을 분석해 음성으로 전달합니다. 동시에 UWB 기술로 관객의 머리 방향을 추적해 3D 사운드로 공간을 탐험하게 합니다.",
+                tech: "Generative AI, Computer Vision, Spatial Audio",
+                chartData: [80, 20, 90, 60], // [Audio, Visual, Context, Haptic]
+                statusSequence: ["이미지 분석 중...", "감정 맥락 추출 중...", "오디오 생성 완료", "3D 사운드 매핑 중..."]
+            },
+            hearing: {
+                title: "공간 추적형 라이브 자막 & SLT 아바타",
+                desc: "AI가 배우의 동선을 추적하여 배우 근처 벽/바닥에 자막을 투사합니다. 비언어적 표현(표정, 몸짓)은 데이터를 캡처하여 수어 아바타가 실시간으로 연기합니다.",
+                tech: "Motion Tracking, Projection Mapping, SLT AI",
+                chartData: [10, 95, 85, 40], // [Audio, Visual, Context, Haptic]
+                statusSequence: ["음성 인식 중...", "비언어적 신호 분석...", "공간 매핑 계산...", "실시간 자막 투사"]
+            },
+            mobility: {
+                title: "AI 모션 캔버스 & 세이프티 패스",
+                desc: "신체 접촉 없이 제스처나 시선만으로 미디어 아트를 제어합니다. 라이다 센서는 혼잡도를 분석하여 휠체어 사용자에게 가장 안전하고 쾌적한 경로를 안내합니다.",
+                tech: "LiDAR, Gaze Tracking, Pathfinding AI",
+                chartData: [40, 70, 50, 85], // [Audio, Visual, Context, Interaction] - Label modified for chart
+                statusSequence: ["공간 스캔 중...", "혼잡도 분석 완료", "최적 경로 생성", "제스처 인식 활성화"]
+            }
+        };
+
+        // --- Chart Objects ---
+        let comparisonChart = null;
+        let simulationChart = null;
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initComparisonChart();
+            initSimulationChart();
+            
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        });
+
+        // --- Interactions: Matrix Cards ---
+        function toggleCard(id) {
+            const content = document.getElementById(`${id}-content`);
+            const hint = document.getElementById(`${id}-hint`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                hint.innerText = "접기";
+                state.isCardOpen[id] = true;
+            } else {
+                content.classList.add('hidden');
+                hint.innerText = "클릭하여 솔루션 보기";
+                state.isCardOpen[id] = false;
+            }
+        }
+
+        // --- Interactions: Simulation Tabs ---
+        function switchTab(tabId) {
+            // Update Tab UI
+            ['visual', 'hearing', 'mobility'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (t === tabId) {
+                    el.classList.add('active-tab', 'text-orange-700');
+                    el.classList.remove('text-gray-500');
+                } else {
+                    el.classList.remove('active-tab', 'text-orange-700');
+                    el.classList.add('text-gray-500');
+                }
+            });
+
+            state.activeTab = tabId;
+            const data = scenarioData[tabId];
+
+            // Update Content
+            document.getElementById('scenario-title').innerText = data.title;
+            document.getElementById('scenario-desc').innerText = data.desc;
+            document.getElementById('scenario-tech').innerText = data.tech;
+
+            // Update Chart
+            updateSimulationChart(data.chartData);
+        }
+
+        // --- Chart Implementation: Comparison (Radar) ---
+        function initComparisonChart() {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            comparisonChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['물리적 접근성', '기술 혁신성', '정책 연결성', '정보 접근성', '의사결정 리더십'],
+                    datasets: [{
+                        label: '국내 (Korea)',
+                        data: [70, 90, 60, 85, 50],
+                        backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(59, 130, 246, 1)'
+                    }, {
+                        label: '유럽 (Europe)',
+                        data: [90, 75, 40, 70, 45], // Low policy connection (Fantastic Islands)
+                        backgroundColor: 'rgba(72, 187, 120, 0.2)',
+                        borderColor: 'rgba(72, 187, 120, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(72, 187, 120, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e2e8f0' },
+                            grid: { color: '#e2e8f0' },
+                            pointLabels: {
+                                font: { size: 11, family: 'Noto Sans KR' },
+                                color: '#4a5568'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // --- Chart Implementation: Simulation (Bar) ---
+        function initSimulationChart() {
+            const ctx = document.getElementById('simulationChart').getContext('2d');
+            simulationChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['청각 정보', '시각 정보', '맥락/감정', '촉각/상호작용'],
+                    datasets: [{
+                        label: '감각 전달 강도 (Intensity)',
+                        data: scenarioData['visual'].chartData,
+                        backgroundColor: [
+                            'rgba(237, 137, 54, 0.7)', // Orange
+                            'rgba(66, 153, 225, 0.7)', // Blue
+                            'rgba(159, 122, 234, 0.7)', // Purple
+                            'rgba(72, 187, 120, 0.7)'  // Green
+                        ],
+                        borderColor: [
+                            'rgba(237, 137, 54, 1)',
+                            'rgba(66, 153, 225, 1)',
+                            'rgba(159, 122, 234, 1)',
+                            'rgba(72, 187, 120, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y', // Horizontal Bar for better readability of text
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { display: false }
+                        },
+                        y: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `활성도: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateSimulationChart(newData) {
+            simulationChart.data.datasets[0].data = newData;
+            simulationChart.update();
+        }
+
+        // --- Simulation Animation Logic ---
+        function simulateProcess() {
+            const statusDiv = document.getElementById('simulation-status');
+            const sequence = scenarioData[state.activeTab].statusSequence;
+            let step = 0;
+
+            statusDiv.innerText = "시스템 초기화...";
+            statusDiv.style.opacity = 1;
+
+            const interval = setInterval(() => {
+                if (step >= sequence.length) {
+                    clearInterval(interval);
+                    statusDiv.innerText = "✅ 감각 전이 완료 (Ready)";
+                    // Visual pulse effect on chart
+                    simulationChart.data.datasets[0].backgroundColor = simulationChart.data.datasets[0].backgroundColor.map(c => c.replace('0.7', '1.0'));
+                    simulationChart.update();
+                    setTimeout(() => {
+                         simulationChart.data.datasets[0].backgroundColor = simulationChart.data.datasets[0].backgroundColor.map(c => c.replace('1.0', '0.7'));
+                         simulationChart.update();
+                    }, 500);
+                    return;
+                }
+                statusDiv.innerText = `🔄 ${sequence[step]}`;
+                step++;
+            }, 800); // 800ms per step
+        }
+
+    </script>
+</body>
+</html>
